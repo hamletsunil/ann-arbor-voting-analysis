@@ -1,0 +1,31 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+
+.venv/
+venv/
+.env
+.envrc
+
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+.ipynb_checkpoints/
+*.tmp
+*.log
+
+.DS_Store
+.vscode/
+.idea/
+
+# Derived data is reproducible from data/snapshot/, not committed.
+data/derived/*.csv
+
+# Working scratch files — committed snapshot CSVs live in data/snapshot/.
+*.bak

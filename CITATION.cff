@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+title: "Ann Arbor Voting Analysis"
+message: "If you use this analysis or data, please cite it as below."
+type: software
+authors:
+  - family-names: Rajaraman
+    given-names: Sunil
+    email: sunil@myhamlet.com
+    affiliation: "The District / Hamlet"
+repository-code: "https://github.com/hamletsunil/ann-arbor-voting-analysis"
+url: "https://district.myhamlet.com/articles/ann-arbor-divided"
+abstract: >-
+  Reproducible analysis of Ann Arbor, Michigan City Council voting records
+  from the Legistar API (a2gov.legistar.com), 2007 through early 2026.
+  Computes city-level dissent rate, yearly trends, individual-member dissent,
+  pairwise agreement matrix, and razor-thin vote detection. Companion code
+  for "The City That Won't Agree" published in The District.
+keywords:
+  - legistar
+  - civic-data
+  - ann-arbor
+  - open-government
+  - voting-records
+license: MIT
+version: 1.0.0

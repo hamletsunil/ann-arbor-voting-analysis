@@ -1,0 +1,20 @@
+CC0 1.0 Universal — Public Domain Dedication
+============================================
+
+The Ann Arbor City Council voting records contained in `data/snapshot/`
+are derived from public records published by the City of Ann Arbor through
+its Legistar legislative management system (https://a2gov.legistar.com/).
+
+The snapshot CSVs are a faithful, mechanically-produced representation of
+those public records, with normalization applied as documented in
+METHODOLOGY.md. The author makes no additional copyright claim over the
+data and dedicates any such interest to the public domain under the terms
+of the Creative Commons CC0 1.0 Universal Public Domain Dedication:
+
+    https://creativecommons.org/publicdomain/zero/1.0/
+
+You may copy, modify, distribute, and use the data, even for commercial
+purposes, all without asking permission.
+
+Attribution is appreciated but not required. A suggested citation is
+provided in CITATION.cff.

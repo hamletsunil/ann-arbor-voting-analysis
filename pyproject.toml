@@ -1,0 +1,103 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "a2-voting"
+version = "1.0.0"
+description = "Reproducible analysis of Ann Arbor City Council voting records from Legistar."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { file = "LICENSE" }
+authors = [{ name = "Sunil Rajaraman", email = "sunil@myhamlet.com" }]
+keywords = ["legistar", "civic-data", "ann-arbor", "open-government", "voting-records"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3.11",
+    "Topic :: Sociology",
+]
+dependencies = [
+    "pandas>=2.2,<3",
+    "requests>=2.32,<3",
+    "tqdm>=4.66,<5",
+    "matplotlib>=3.9,<4",
+]
+
+[project.optional-dependencies]
+notebook = [
+    "jupyterlab>=4.2,<5",
+    "ipykernel>=6.29,<7",
+    "altair>=5.4,<6",
+]
+dev = [
+    "pytest>=8.3,<9",
+    "ruff>=0.7,<1",
+    "mypy>=1.13,<2",
+    "pandas-stubs>=2.2,<3",
+    "types-requests>=2.32,<3",
+    "types-tqdm>=4.66,<5",
+]
+
+[project.scripts]
+a2-voting = "a2_voting.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/hamletsunil/ann-arbor-voting-analysis"
+Article = "https://district.myhamlet.com/articles/ann-arbor-divided"
+Issues = "https://github.com/hamletsunil/ann-arbor-voting-analysis/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+a2_voting = ["py.typed"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = [
+    "E", "W",   # pycodestyle
+    "F",        # pyflakes
+    "I",        # isort
+    "B",        # bugbear
+    "UP",       # pyupgrade
+    "N",        # pep8-naming
+    "D",        # pydocstyle
+    "ANN",      # flake8-annotations
+    "RET",      # flake8-return
+    "SIM",      # flake8-simplify
+    "PTH",      # flake8-use-pathlib
+]
+ignore = [
+    "D203",     # incompatible with D211
+    "D213",     # incompatible with D212
+    "ANN401",   # Allow Any in narrow cases
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["D", "ANN"]
+"notebooks/**" = ["D", "ANN", "E501"]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+warn_unused_ignores = true
+warn_redundant_casts = true
+files = ["src/a2_voting"]
+
+[[tool.mypy.overrides]]
+module = ["matplotlib.*", "altair.*"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+addopts = "-ra --strict-markers"
