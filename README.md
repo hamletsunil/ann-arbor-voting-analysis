@@ -36,11 +36,17 @@ the article. Its SHA256 hashes are recorded in
 
 | Metric                         | Article value      | Source                 |
 | ------------------------------ | ------------------ | ---------------------- |
-| Council-wide dissent rate      | 18.19 %            | `metrics.city_dissent_rate` |
+| Ann Arbor dissent rate         | 18.19 %            | `metrics.city_dissent_rate` |
 | Yearly dissent (2008–2024)     | 12.3–22.2 %        | `metrics.yearly_dissent`    |
 | Top member dissent (Hayner)    | 46.9 %             | `metrics.member_dissent`    |
 | Pairwise low (Hayner / Disch)  | 32.4 % over 293    | `metrics.pairwise_agreement`|
 | Razor-thin votes               | 30 (6-5 / 5-5)     | `razor_thin.razor_thin_votes` |
+
+The within-Ann-Arbor numbers are computed over the full Ann Arbor record
+(City Council plus commissions and committees) — that's how the article
+arrives at 53,207 votes and 18.19 % dissent. The cross-city ranking the
+article cites is computed over each city's council only, but that
+comparison is out of scope for v1 of this repo.
 
 See [`METHODOLOGY.md`](./METHODOLOGY.md) for definitions, the
 normalization table, the pairwise threshold, and known limitations.

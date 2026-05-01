@@ -1,0 +1,23 @@
+{
+  "api_base": "https://webapi.legistar.com/v1",
+  "captured_at": "2026-05-01T20:11:43+00:00",
+  "city_slug": "a2gov",
+  "row_counts": {
+    "event_items": 121469,
+    "events": 5440,
+    "matters": 30675,
+    "persons": 1756,
+    "roll_calls": 32884,
+    "votes": 53207
+  },
+  "scraper_version": "1.0.0",
+  "sha256": {
+    "event_items.csv": "94cc6932896636eac6c12b5969af7958d9839e1ffade7898244dd9ce2a3af3d5",
+    "events.csv": "f21a25308ed869b7ceff6bd75b53e980c3f0d3c70fc25f6fb459961b821634e1",
+    "matters.csv": "687b69d9937272173706efb9973d5005ca1f7a6e9e07e29f99e7eab6b0c67159",
+    "persons.csv": "f0443b0fcd3282c740a2fa4f23dd42ea5a7dbc0affa0fe30d19b021caaed7b27",
+    "roll_calls.csv": "71a62a13ebe81b171019865fe06a84d40eba083c70b42f800c8bba92055bd409",
+    "votes.csv": "9f42a17e9311ca4216faac12214ef337578e71551ed017b2ee565752418b41fd"
+  },
+  "source": "exported from legistar-data warehouse via export_a2gov.py"
+}

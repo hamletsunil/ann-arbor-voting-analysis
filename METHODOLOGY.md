@@ -37,34 +37,42 @@ drift visible in version control rather than silent.
 
 ## 2. Sample
 
-The Ann Arbor analysis covers every roll-call vote captured by Legistar
-for the **City Council**. The article's *cross-city* comparison
-additionally restricts to City Council votes from the other 141 cities
-to avoid an apples-to-oranges problem: some cities push contentious
-items down to commissions, others handle them at council, and consent
-agendas vary widely.
+The within-Ann-Arbor metrics in this repository — overall dissent rate,
+yearly trend, individual-member rate, pairwise agreement — are computed
+over **every Ann Arbor body**: City Council plus all commissions,
+boards, and committees that record roll-call votes through Legistar.
+That matches the article's headline numbers (53,207 individual votes,
+409 unique people, 5,440 meetings, 18.19 % overall dissent).
 
-That cross-city restriction is **not implemented in this repository**.
-The cross-city numbers (142 cities, 8.1 million votes, 1.59 % national
-average) are reported in the article from the broader Hamlet warehouse
-and are out of scope for v1 of this public repo. Within Ann Arbor, our
-council restriction is straightforward: rows whose `body_name`
-contains the substring "City Council" (case-insensitive). Every other
-body — Planning Commission, Zoning Board, etc. — is excluded from the
-council-level metrics.
+The article's **cross-city** comparison is a different sample: it
+restricts every city to its own City Council to avoid an apples-to-
+oranges problem (some cities push contentious items down to commissions,
+others handle them at council, consent agendas vary). That cross-city
+restriction is **not implemented in this repository**. The cross-city
+numbers (142 cities, 8.1 million votes, 1.59 % national average) come
+from the broader Hamlet warehouse and are out of scope for v1.
 
-For context, the snapshot contains:
+The one place where this repo does filter to City Council:
 
-| Entity        | Approximate count |
-| ------------- | ----------------- |
-| Persons       | ~410              |
-| Events        | ~5,500            |
-| Matters       | ~25,000           |
-| Event items   | ~250,000          |
-| Votes         | ~53,000 (Council) |
-| Roll calls    | ~5,000            |
+- The **9-member Protector-majority heatmap** (2018–2020). The members
+  are City Council members and the article's heatmap shows their
+  council-vote agreement, so the notebook applies the council filter
+  there.
+- **Razor-thin classification.** A 6-5 or 5-5 split only meaningfully
+  describes the typical 11-seat council. Smaller bodies (5-member
+  commissions etc.) would generate spurious "razor-thin" hits at every
+  3-2 vote.
 
-(Exact counts ship in `snapshot_manifest.json`.)
+Snapshot row counts ship in `snapshot_manifest.json`. Approximate scale:
+
+| Entity        | Count     |
+| ------------- | --------- |
+| Persons       | 1,756     |
+| Events        | 5,440     |
+| Matters       | 30,675    |
+| Event items   | 121,469   |
+| Votes         | 53,207    |
+| Roll calls    | 32,884    |
 
 ## 3. Normalization
 
@@ -101,12 +109,14 @@ attributable to *e*, and let *Nₑ* be the count of NAY votes within *Vₑ*.
 dissent_rate(e) = |Nₑ| / |Vₑ|     (expressed as a percentage)
 ```
 
-For the city headline, *e* is the entire City Council vote set,
-2007–present. The article's published value is **18.19 %**.
+For the city headline, *e* is the entire Ann Arbor vote set across all
+bodies, 2007–present. The article's published value is **18.19 %**;
+this repository's snapshot reproduces it within 0.5 percentage points
+(see §10).
 
-For yearly trend, *e* is the City Council votes within a single
-calendar year. For member dissent, *e* is the substantive votes cast by
-one person (`person_id`).
+For yearly trend, *e* is all Ann Arbor votes within a single calendar
+year. For member dissent, *e* is the substantive votes cast by one
+person (`person_id`).
 
 ### Worked example
 

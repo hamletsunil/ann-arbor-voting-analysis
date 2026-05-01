@@ -94,10 +94,14 @@ def load_votes(snapshot: Path) -> pd.DataFrame:
     resulting DataFrame matches the schema documented in
     :mod:`a2_voting.metrics`.
 
-    Skipping unknown vote values is *not* allowed: if a row has a value
-    not covered by :func:`a2_voting.normalize.normalize_vote_value`, the
-    load will fail loudly. Add the variant to the normalization table
-    rather than silencing the error.
+    Rows with a null ``value_name`` are dropped: they correspond to
+    placeholder Vote records the API returns where no vote was actually
+    cast (e.g., the body recorded the matter but no roll-call took
+    place). They are not "unknown vote values" — they are absent votes.
+
+    Otherwise, unknown vote values raise: if a row has a string we have
+    not seen before, the load fails loudly so the new variant can be
+    added to the normalization table rather than silently bucketed.
     """
     votes = pd.read_csv(snapshot / "votes.csv")
     votes["vote_id"] = votes["vote_id"].astype("int64")
@@ -105,6 +109,10 @@ def load_votes(snapshot: Path) -> pd.DataFrame:
     votes["person_id"] = votes["person_id"].astype("Int64")
     votes["person_name"] = votes["person_name"].astype("string")
     votes["value_name"] = votes["value_name"].astype("string")
+
+    # Drop rows where Legistar recorded a Vote object with no value cast.
+    # These are not substantive votes and don't belong in any rate calculation.
+    votes = votes[votes["value_name"].notna()].reset_index(drop=True)
 
     # Normalize once, at load time. Downstream code should never see raw strings.
     votes["value"] = votes["value_name"].map(normalize_vote_value)

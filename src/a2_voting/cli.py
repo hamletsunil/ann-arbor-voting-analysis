@@ -75,13 +75,17 @@ def _cmd_analyze(args: argparse.Namespace) -> int:
     votes = load_votes(snapshot)
 
     print(f"Loaded {len(votes):,} votes from {snapshot}.\n")
-    print(f"City-wide dissent rate (all bodies):   {city_dissent_rate(votes):.2f}%")
+
+    # The article's headline rate and yearly trend are computed over the full
+    # Ann Arbor record (all bodies). The "City Council only" filter is reserved
+    # for the cross-city comparison (out of scope for this repo).
+    print(f"Ann Arbor overall dissent rate:  {city_dissent_rate(votes):.2f}%")
 
     council = votes[votes["body_name"].str.contains("City Council", na=False, case=False)]
-    print(f"City Council only:                     {city_dissent_rate(council):.2f}%")
+    print(f"City Council subset (reference): {city_dissent_rate(council):.2f}%")
 
-    print("\nYearly dissent (City Council):")
-    yr = yearly_dissent(council)
+    print("\nYearly dissent (all bodies):")
+    yr = yearly_dissent(votes)
     for _, row in yr.iterrows():
         print(
             f"  {int(row['year'])}  yea={int(row['yea']):>5}  "
@@ -89,7 +93,7 @@ def _cmd_analyze(args: argparse.Namespace) -> int:
         )
 
     print("\nTop dissenting members (>=200 substantive votes):")
-    md = member_dissent(council).head(10)
+    md = member_dissent(votes).head(10)
     for _, row in md.iterrows():
         print(
             f"  {row['name']:<28} votes={int(row['votes']):>5}  "

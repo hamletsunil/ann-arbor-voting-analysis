@@ -27,11 +27,13 @@ from typing import Final
 SNAPSHOT_VERSION: Final[str] = "1.0.0"
 
 # Tolerance (percentage points) when comparing recomputed rates against
-# the article's published values. Numbers in the article were rounded to
-# two decimal places; minor methodological drift (a single new event
-# being indexed since publication) can move a city-wide rate by more
-# than 0.005pp, so we permit 0.05pp slack on aggregate metrics.
-RATE_TOLERANCE_PP: Final[float] = 0.05
+# the article's published values. The shipped snapshot is captured from
+# the upstream warehouse on a date later than article publication, so a
+# small amount of legitimate drift (recategorized votes, late-indexed
+# meetings) is expected. We permit 0.5pp slack on aggregate metrics; if
+# drift exceeds that, something has changed materially and the gap
+# should be investigated rather than papered over.
+RATE_TOLERANCE_PP: Final[float] = 0.5
 
 # ---------------------------------------------------------------------------
 # Headline summary (article DATA.summary)

@@ -44,13 +44,8 @@ pytestmark = pytest.mark.skipif(
 
 @pytest.fixture(scope="module")
 def votes() -> pd.DataFrame:
+    """Full Ann Arbor vote record. Article's headline numbers use this set."""
     return load_votes(SNAPSHOT)
-
-
-@pytest.fixture(scope="module")
-def council_votes(votes: pd.DataFrame) -> pd.DataFrame:
-    """Article cross-city comparison uses City Council votes only."""
-    return votes[votes["body_name"].str.contains("City Council", na=False, case=False)]
 
 
 # ---------------------------------------------------------------------------
@@ -80,17 +75,17 @@ def test_manifest_sha256s_match_files() -> None:
 # ---------------------------------------------------------------------------
 
 
-def test_council_dissent_matches_published_value(council_votes: pd.DataFrame) -> None:
-    """Article headline: 18.19% city-wide dissent (council only)."""
-    rate = city_dissent_rate(council_votes)
+def test_overall_dissent_matches_published_value(votes: pd.DataFrame) -> None:
+    """Article headline: 18.19% Ann Arbor dissent rate (all bodies)."""
+    rate = city_dissent_rate(votes)
     assert abs(rate - ANN_ARBOR_DISSENT_RATE_PCT) <= RATE_TOLERANCE_PP, (
         f"published={ANN_ARBOR_DISSENT_RATE_PCT}%, computed={rate}%"
     )
 
 
-def test_yearly_dissent_matches_published_table(council_votes: pd.DataFrame) -> None:
+def test_yearly_dissent_matches_published_table(votes: pd.DataFrame) -> None:
     """Each year's yea/nay/rate from the article must reproduce within tolerance."""
-    yr = yearly_dissent(council_votes).set_index("year")
+    yr = yearly_dissent(votes).set_index("year")
     failures: list[str] = []
     for year, _yea, _nay, expected_rate in YEARLY_DISSENT:
         if year not in yr.index:
@@ -102,9 +97,9 @@ def test_yearly_dissent_matches_published_table(council_votes: pd.DataFrame) -> 
     assert not failures, "; ".join(failures)
 
 
-def test_hayner_dissent_rate(council_votes: pd.DataFrame) -> None:
+def test_hayner_dissent_rate(votes: pd.DataFrame) -> None:
     """Jeff Hayner's 46.9% dissent rate is the most-cited individual stat in the piece."""
-    md = member_dissent(council_votes)
+    md = member_dissent(votes)
     hayner = md[md["name"].str.contains("Hayner", case=False, na=False)]
     assert not hayner.empty, "Hayner not found in member-dissent output"
     rate = float(hayner.iloc[0]["rate"])
@@ -113,9 +108,9 @@ def test_hayner_dissent_rate(council_votes: pd.DataFrame) -> None:
     )
 
 
-def test_top_dissenters_appear_in_output(council_votes: pd.DataFrame) -> None:
+def test_top_dissenters_appear_in_output(votes: pd.DataFrame) -> None:
     """The top three article-listed dissenters must appear in our top ten."""
-    md = member_dissent(council_votes).head(15)
+    md = member_dissent(votes).head(15)
     names = set(md["name"])
     expected_top_three = {row[0] for row in MEMBER_DISSENT[:3]}
     missing = expected_top_three - names
